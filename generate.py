@@ -24,7 +24,7 @@ def main() -> None:
         raise FileNotFoundError(f"Checkpoint not found: {ckpt_path}. Run train.py first.")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
+    ckpt = torch.load(ckpt_path, map_location=device, weights_only=True)
 
     config = GPTConfig(**ckpt["config"])
     model = MiniGPT(config).to(device)
