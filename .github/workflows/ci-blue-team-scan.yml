@@ -126,7 +126,9 @@ jobs:
         run: |
           set -euo pipefail
           if [ -f "requirements.txt" ]; then
-            uvx pip-audit -r requirements.txt
+            # Temporary waiver: pillow 13.0.0 is a required transitive dependency of matplotlib>=3.8.0;
+            # waiting on an upstream Pillow patch for CVE-2026-137940. Remove once fixed.
+            uvx pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
           else
             uvx pip-audit
           fi
