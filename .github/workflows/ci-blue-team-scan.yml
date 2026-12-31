@@ -87,6 +87,9 @@ jobs:
           extra_args: --results=verified,unknown
 
   dependency-audit:
+    # Policy: Patch known CVEs via npm audit (or pnpm audit / uvx pip-audit / govulncheck / cargo audit).
+    # HARD RULE: Ask for explicit user approval BEFORE applying major/breaking dependency upgrades
+    # (never run `npm audit fix --force` automatically).
     name: Dependency Vulnerability Audit
     runs-on: ubuntu-latest
     steps:
@@ -126,9 +129,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -f "requirements.txt" ]; then
-            # Temporary waiver: pillow 13.0.0 is a required transitive dependency of matplotlib>=3.8.0;
-            # waiting on an upstream Pillow patch for CVE-2026-137940. Remove once fixed.
-            uvx pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
+            uvx pip-audit -r requirements.txt
           else
             uvx pip-audit
           fi
